@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% block title %}CropAI — About{% endblock %}
+
+{% block content %}
+<section class="about-section" id="about-section">
+    <div class="section-header">
+        <h1 class="page-title animate-fade-in-up">
+            <i class="fas fa-info-circle"></i>
+            About <span class="gradient-text">CropAI</span>
+        </h1>
+        <p class="section-subtitle animate-fade-in-up delay-1">
+            An AI-powered crop yield prediction system built with modern machine learning
+        </p>
+    </div>
+
+    <!-- Project Overview -->
+    <div class="about-card animate-fade-in-up delay-1" id="about-overview">
+        <div class="about-card-header">
+            <i class="fas fa-project-diagram"></i>
+            <h2>Project Overview</h2>
+        </div>
+        <div class="about-card-body">
+            <p>
+                <strong>CropAI</strong> is a machine learning-based web application designed to predict 
+                agricultural crop yields based on environmental factors. The system analyzes multiple 
+                input parameters including temperature, humidity, rainfall, soil type, and fertilizer 
+                usage to provide accurate yield predictions for various crop types.
+            </p>
+            <p>
+                The project demonstrates an end-to-end ML pipeline — from data collection and 
+                preprocessing, through model training and evaluation, to deployment as an interactive 
+                web application.
+            </p>
+        </div>
+    </div>
+
+    <!-- Methodology -->
+    <div class="about-card animate-fade-in-up delay-2" id="about-methodology">
+        <div class="about-card-header">
+            <i class="fas fa-flask"></i>
+            <h2>Methodology</h2>
+        </div>
+        <div class="about-card-body">
+            <div class="methodology-steps">
+                <div class="method-step" id="method-step-1">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Data Collection</h3>
+                        <p>A synthetic dataset of 5,000+ records was generated with realistic crop-environment 
+                        correlations. Each record contains crop type, environmental conditions, and 
+                        corresponding yield values.</p>
+                    </div>
+                </div>
+                <div class="method-step" id="method-step-2">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Feature Engineering</h3>
+                        <p>Interaction features were created (Temperature × Humidity, Rainfall × Fertilizer, 
+                        Temperature × Rainfall) to capture non-linear relationships between variables.</p>
+                    </div>
+                </div>
+                <div class="method-step" id="method-step-3">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Model Training</h3>
+                        <p>Four regression models were compared: Linear Regression, Decision Tree, 
+                        Random Forest, and Gradient Boosting. Each was evaluated using cross-validation.</p>
+                    </div>
+                </div>
+                <div class="method-step" id="method-step-4">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3>Hyperparameter Tuning</h3>
+                        <p>GridSearchCV was applied to the Random Forest model to optimize parameters 
+                        including n_estimators, max_depth, min_samples_split, and min_samples_leaf.</p>
+                    </div>
+                </div>
+                <div class="method-step" id="method-step-5">
+                    <div class="step-number">05</div>
+                    <div class="step-content">
+                        <h3>Deployment</h3>
+                        <p>The best model was serialized and deployed as a Flask web application 
+                        with an interactive prediction interface and performance dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="about-card animate-fade-in-up delay-3" id="about-tech">
+        <div class="about-card-header">
+            <i class="fas fa-code"></i>
+            <h2>Tech Stack</h2>
+        </div>
+        <div class="about-card-body">
+            <div class="tech-grid">
+                <div class="tech-item" id="tech-python">
+                    <i class="fab fa-python"></i>
+                    <span class="tech-name">Python</span>
+                    <span class="tech-desc">Core Language</span>
+                </div>
+                <div class="tech-item" id="tech-sklearn">
+                    <i class="fas fa-cogs"></i>
+                    <span class="tech-name">scikit-learn</span>
+                    <span class="tech-desc">ML Framework</span>
+                </div>
+                <div class="tech-item" id="tech-flask">
+                    <i class="fas fa-server"></i>
+                    <span class="tech-name">Flask</span>
+                    <span class="tech-desc">Web Framework</span>
+                </div>
+                <div class="tech-item" id="tech-pandas">
+                    <i class="fas fa-table"></i>
+                    <span class="tech-name">Pandas</span>
+                    <span class="tech-desc">Data Processing</span>
+                </div>
+                <div class="tech-item" id="tech-numpy">
+                    <i class="fas fa-calculator"></i>
+                    <span class="tech-name">NumPy</span>
+                    <span class="tech-desc">Numerical Computing</span>
+                </div>
+                <div class="tech-item" id="tech-chartjs">
+                    <i class="fas fa-chart-pie"></i>
+                    <span class="tech-name">Chart.js</span>
+                    <span class="tech-desc">Visualizations</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dataset Info -->
+    <div class="about-card animate-fade-in-up delay-4" id="about-dataset">
+        <div class="about-card-header">
+            <i class="fas fa-database"></i>
+            <h2>Dataset Features</h2>
+        </div>
+        <div class="about-card-body">
+            <div class="table-wrapper">
+                <table class="data-table" id="dataset-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Type</th>
+                            <th>Range</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><i class="fas fa-seedling"></i> Crop Type</td>
+                            <td><span class="badge badge-categorical">Categorical</span></td>
+                            <td>5 types</td>
+                            <td>Wheat, Rice, Corn, Soybean, Barley</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-thermometer-half"></i> Temperature</td>
+                            <td><span class="badge badge-numerical">Numerical</span></td>
+                            <td>5°C — 45°C</td>
+                            <td>Average growing season temperature</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-tint"></i> Humidity</td>
+                            <td><span class="badge badge-numerical">Numerical</span></td>
+                            <td>30% — 95%</td>
+                            <td>Average relative humidity</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-cloud-rain"></i> Rainfall</td>
+                            <td><span class="badge badge-numerical">Numerical</span></td>
+                            <td>200 — 2500 mm</td>
+                            <td>Annual rainfall</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-mountain"></i> Soil Type</td>
+                            <td><span class="badge badge-categorical">Categorical</span></td>
+                            <td>5 types</td>
+                            <td>Clay, Sandy, Loam, Silt, Black</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-flask"></i> Fertilizer</td>
+                            <td><span class="badge badge-numerical">Numerical</span></td>
+                            <td>0 — 300 kg/ha</td>
+                            <td>Fertilizer usage per hectare</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-chart-line"></i> Yield</td>
+                            <td><span class="badge badge-target">Target</span></td>
+                            <td>0.5 — 12+ tons/ha</td>
+                            <td>Crop yield per hectare (predicted)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

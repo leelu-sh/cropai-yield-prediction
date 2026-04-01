@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}CropAI — Model Dashboard{% endblock %}
+
+{% block content %}
+<section class="dashboard-section" id="dashboard-section">
+    <div class="section-header">
+        <h1 class="page-title animate-fade-in-up">
+            <i class="fas fa-chart-bar"></i>
+            Model <span class="gradient-text">Dashboard</span>
+        </h1>
+        <p class="section-subtitle animate-fade-in-up delay-1">
+            Explore model performance metrics, comparisons, and evaluation visualizations
+        </p>
+    </div>
+
+    <!-- Model Metrics Cards -->
+    <div class="metrics-grid animate-fade-in-up delay-1" id="metrics-grid">
+        {% if model_results.get('Random Forest (Tuned)') %}
+        {% set best = model_results['Random Forest (Tuned)'] %}
+        <div class="metric-card" id="metric-r2">
+            <div class="metric-icon r2-icon"><i class="fas fa-bullseye"></i></div>
+            <div class="metric-info">
+                <span class="metric-value">{{ best.R2 }}</span>
+                <span class="metric-label">R² Score</span>
+            </div>
+            <div class="metric-bar">
+                <div class="metric-bar-fill" style="width: {{ (best.R2 * 100)|round }}%"></div>
+            </div>
+        </div>
+        <div class="metric-card" id="metric-mae">
+            <div class="metric-icon mae-icon"><i class="fas fa-ruler"></i></div>
+            <div class="metric-info">
+                <span class="metric-value">{{ best.MAE }}</span>
+                <span class="metric-label">MAE (tons/ha)</span>
+            </div>
+        </div>
+        <div class="metric-card" id="metric-rmse">
+            <div class="metric-icon rmse-icon"><i class="fas fa-chart-area"></i></div>
+            <div class="metric-info">
+                <span class="metric-value">{{ best.RMSE }}</span>
+                <span class="metric-label">RMSE (tons/ha)</span>
+            </div>
+        </div>
+        <div class="metric-card" id="metric-model">
+            <div class="metric-icon model-icon"><i class="fas fa-trophy"></i></div>
+            <div class="metric-info">
+                <span class="metric-value" style="font-size: 1.2rem;">Random Forest</span>
+                <span class="metric-label">Best Model</span>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Model Comparison Table -->
+    <div class="dashboard-card animate-fade-in-up delay-2" id="comparison-table-card">
+        <h2 class="card-title">
+            <i class="fas fa-table"></i>
+            Model Comparison
+        </h2>
+        <div class="table-wrapper">
+            <table class="data-table" id="model-comparison-table">
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>R² Score</th>
+                        <th>MAE</th>
+                        <th>RMSE</th>
+                        <th>Performance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for name, metrics in model_results.items() %}
+                    <tr class="{% if 'Tuned' in name %}highlight-row{% endif %}">
+                        <td>
+                            <span class="model-name">
+                                {% if 'Tuned' in name %}<i class="fas fa-crown" style="color: #ffd93d;"></i>{% endif %}
+                                {{ name }}
+                            </span>
+                        </td>
+                        <td><span class="metric-badge">{{ metrics.R2 }}</span></td>
+                        <td>{{ metrics.MAE }}</td>
+                        <td>{{ metrics.RMSE }}</td>
+                        <td>
+                            <div class="performance-bar">
+                                <div class="performance-fill" style="width: {{ (metrics.R2 * 100)|round }}%">
+                                    {{ (metrics.R2 * 100)|round }}%
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Best Parameters -->
+    {% if best_params %}
+    <div class="dashboard-card animate-fade-in-up delay-2" id="best-params-card">
+        <h2 class="card-title">
+            <i class="fas fa-cogs"></i>
+            Best Hyperparameters
+        </h2>
+        <div class="params-grid">
+            {% for param, value in best_params.items() %}
+            <div class="param-item">
+                <span class="param-name">{{ param }}</span>
+                <span class="param-value">{{ value if value is not none else 'None' }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Visualization Charts -->
+    <div class="charts-grid animate-fade-in-up delay-3" id="charts-grid">
+        <div class="dashboard-card chart-card" id="chart-feature-importance">
+            <h2 class="card-title">
+                <i class="fas fa-sort-amount-down"></i>
+                Feature Importance
+            </h2>
+            <div class="chart-container">
+                <img src="{{ url_for('static', filename='images/feature_importance.png') }}" 
+                     alt="Feature Importance Chart" class="chart-image" loading="lazy">
+            </div>
+        </div>
+        <div class="dashboard-card chart-card" id="chart-actual-vs-predicted">
+            <h2 class="card-title">
+                <i class="fas fa-crosshairs"></i>
+                Actual vs Predicted
+            </h2>
+            <div class="chart-container">
+                <img src="{{ url_for('static', filename='images/actual_vs_predicted.png') }}" 
+                     alt="Actual vs Predicted Chart" class="chart-image" loading="lazy">
+            </div>
+        </div>
+        <div class="dashboard-card chart-card" id="chart-model-comparison">
+            <h2 class="card-title">
+                <i class="fas fa-balance-scale"></i>
+                Model Comparison
+            </h2>
+            <div class="chart-container">
+                <img src="{{ url_for('static', filename='images/model_comparison.png') }}" 
+                     alt="Model Comparison Chart" class="chart-image" loading="lazy">
+            </div>
+        </div>
+        <div class="dashboard-card chart-card" id="chart-residuals">
+            <h2 class="card-title">
+                <i class="fas fa-wave-square"></i>
+                Residual Distribution
+            </h2>
+            <div class="chart-container">
+                <img src="{{ url_for('static', filename='images/residuals.png') }}" 
+                     alt="Residual Distribution Chart" class="chart-image" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}CropAI — Prediction Result{% endblock %}
+
+{% block content %}
+<section class="result-section" id="result-section">
+    <!-- Result Hero -->
+    <div class="result-hero animate-fade-in-up">
+        <div class="result-icon-wrapper">
+            <div class="result-icon pulse-ring">
+                <i class="fas fa-chart-line"></i>
+            </div>
+        </div>
+        <h1 class="result-title">Prediction Complete</h1>
+        <p class="result-subtitle">Here's your estimated crop yield based on the given conditions</p>
+    </div>
+
+    <!-- Yield Gauge -->
+    <div class="yield-display animate-fade-in-up delay-1" id="yield-display">
+        <div class="yield-card glass-card">
+            <div class="yield-gauge" id="yield-gauge">
+                <canvas id="yieldGaugeChart" width="280" height="180"></canvas>
+            </div>
+            <div class="yield-value-wrapper">
+                <span class="yield-number" id="yield-number">{{ prediction }}</span>
+                <span class="yield-unit">tons / hectare</span>
+            </div>
+            <div class="yield-crop">
+                <i class="fas fa-seedling"></i>
+                <span>{{ crop_type }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Input Summary -->
+    <div class="input-summary animate-fade-in-up delay-2" id="input-summary">
+        <h2 class="summary-title">
+            <i class="fas fa-clipboard-list"></i>
+            Input Summary
+        </h2>
+        <div class="summary-grid">
+            <div class="summary-item" id="summary-crop">
+                <div class="summary-icon"><i class="fas fa-seedling"></i></div>
+                <div class="summary-info">
+                    <span class="summary-label">Crop Type</span>
+                    <span class="summary-value">{{ crop_type }}</span>
+                </div>
+            </div>
+            <div class="summary-item" id="summary-temp">
+                <div class="summary-icon"><i class="fas fa-thermometer-half"></i></div>
+                <div class="summary-info">
+                    <span class="summary-label">Temperature</span>
+                    <span class="summary-value">{{ temperature }}°C</span>
+                </div>
+            </div>
+            <div class="summary-item" id="summary-humidity">
+                <div class="summary-icon"><i class="fas fa-tint"></i></div>
+                <div class="summary-info">
+                    <span class="summary-label">Humidity</span>
+                    <span class="summary-value">{{ humidity }}%</span>
+                </div>
+            </div>
+            <div class="summary-item" id="summary-rainfall">
+                <div class="summary-icon"><i class="fas fa-cloud-rain"></i></div>
+                <div class="summary-info">
+                    <span class="summary-label">Rainfall</span>
+                    <span class="summary-value">{{ rainfall }} mm</span>
+                </div>
+            </div>
+            <div class="summary-item" id="summary-soil">
+                <div class="summary-icon"><i class="fas fa-mountain"></i></div>
+                <div class="summary-info">
+                    <span class="summary-label">Soil Type</span>
+                    <span class="summary-value">{{ soil_type }}</span>
+                </div>
+            </div>
+            <div class="summary-item" id="summary-fertilizer">
+                <div class="summary-icon"><i class="fas fa-flask"></i></div>
+                <div class="summary-info">
+                    <span class="summary-label">Fertilizer</span>
+                    <span class="summary-value">{{ fertilizer }} kg/ha</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="recommendations animate-fade-in-up delay-3" id="recommendations">
+        <h2 class="summary-title">
+            <i class="fas fa-lightbulb"></i>
+            Recommendations
+        </h2>
+        <div class="recommendations-list">
+            {% for rec in recommendations %}
+            <div class="recommendation-item">
+                <span>{{ rec }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="result-actions animate-fade-in-up delay-4">
+        <a href="/" class="btn btn-primary" id="predict-again-btn">
+            <i class="fas fa-redo"></i>
+            <span>Predict Again</span>
+        </a>
+        <a href="/dashboard" class="btn btn-secondary" id="view-dashboard-btn">
+            <i class="fas fa-chart-bar"></i>
+            <span>View Dashboard</span>
+        </a>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Animated yield gauge
+    document.addEventListener('DOMContentLoaded', function() {
+        const prediction = {{ prediction }};
+        const maxYield = 10;
+        const percentage = Math.min((prediction / maxYield) * 100, 100);
+        
+        const ctx = document.getElementById('yieldGaugeChart').getContext('2d');
+        
+        // Determine color based on yield
+        let gaugeColor;
+        if (prediction < 2) gaugeColor = '#ff6b6b';
+        else if (prediction < 4) gaugeColor = '#ffd93d';
+        else if (prediction < 6) gaugeColor = '#6bcb77';
+        else gaugeColor = '#4d96ff';
+        
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                datasets: [{
+                    data: [percentage, 100 - percentage],
+                    backgroundColor: [gaugeColor, 'rgba(255,255,255,0.05)'],
+                    borderWidth: 0,
+                    circumference: 180,
+                    rotation: 270,
+                }]
+            },
+            options: {
+                responsive: false,
+                cutout: '78%',
+                plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                animation: {
+                    animateRotate: true,
+                    duration: 1500,
+                    easing: 'easeOutQuart',
+                },
+            }
+        });
+
+        // Animate number counting
+        const yieldEl = document.getElementById('yield-number');
+        let current = 0;
+        const target = prediction;
+        const duration = 1500;
+        const startTime = performance.now();
+        
+        function animateNumber(timestamp) {
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            current = target * eased;
+            yieldEl.textContent = current.toFixed(2);
+            if (progress < 1) requestAnimationFrame(animateNumber);
+        }
+        requestAnimationFrame(animateNumber);
+    });
+</script>
+{% endblock %}

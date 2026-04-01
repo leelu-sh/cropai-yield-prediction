@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% block title %}CropAI — Predict Crop Yield{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <div class="hero-content">
+        <div class="hero-badge animate-fade-in">
+            <i class="fas fa-robot"></i>
+            <span>AI-Powered Prediction</span>
+        </div>
+        <h1 class="hero-title animate-fade-in-up">
+            Predict Your <span class="gradient-text">Crop Yield</span>
+        </h1>
+        <p class="hero-subtitle animate-fade-in-up delay-1">
+            Enter environmental conditions and get instant ML-powered predictions 
+            for your agricultural output — powered by Random Forest Regression.
+        </p>
+        <a href="#predict-form" class="hero-cta animate-fade-in-up delay-2" id="hero-cta">
+            <i class="fas fa-arrow-down"></i>
+            Start Predicting
+        </a>
+    </div>
+    <div class="hero-visual animate-fade-in-right">
+        <div class="hero-stats-grid">
+            <div class="hero-stat-card">
+                <i class="fas fa-database"></i>
+                <span class="stat-value">5,000+</span>
+                <span class="stat-label">Data Points</span>
+            </div>
+            <div class="hero-stat-card">
+                <i class="fas fa-brain"></i>
+                <span class="stat-value">95%+</span>
+                <span class="stat-label">Accuracy</span>
+            </div>
+            <div class="hero-stat-card">
+                <i class="fas fa-leaf"></i>
+                <span class="stat-value">5</span>
+                <span class="stat-label">Crop Types</span>
+            </div>
+            <div class="hero-stat-card">
+                <i class="fas fa-bolt"></i>
+                <span class="stat-value">&lt;1s</span>
+                <span class="stat-label">Prediction</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Prediction Form -->
+<section class="predict-section" id="predict-form">
+    <div class="section-header">
+        <h2 class="section-title">
+            <i class="fas fa-sliders-h"></i>
+            Enter Conditions
+        </h2>
+        <p class="section-subtitle">Fill in the environmental parameters to predict crop yield</p>
+    </div>
+
+    {% if error %}
+    <div class="alert alert-error animate-shake" id="error-alert">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>{{ error }}</span>
+    </div>
+    {% endif %}
+
+    <form action="/predict" method="POST" class="prediction-form" id="prediction-form">
+        <div class="form-grid">
+            <!-- Crop Type -->
+            <div class="form-group" id="form-crop-type">
+                <label class="form-label" for="crop_type">
+                    <i class="fas fa-seedling"></i>
+                    Crop Type
+                </label>
+                <div class="select-wrapper">
+                    <select name="crop_type" id="crop_type" class="form-select" required>
+                        <option value="" disabled selected>Select a crop</option>
+                        {% for crop in crop_types %}
+                        <option value="{{ crop }}">{{ crop }}</option>
+                        {% endfor %}
+                    </select>
+                    <i class="fas fa-chevron-down select-icon"></i>
+                </div>
+            </div>
+
+            <!-- Temperature -->
+            <div class="form-group" id="form-temperature">
+                <label class="form-label" for="temperature">
+                    <i class="fas fa-thermometer-half"></i>
+                    Temperature (°C)
+                </label>
+                <div class="input-range-group">
+                    <input type="range" name="temperature" id="temperature" 
+                           class="form-range" min="5" max="45" value="25" step="0.5">
+                    <span class="range-value" id="temperature-value">25.0°C</span>
+                </div>
+            </div>
+
+            <!-- Humidity -->
+            <div class="form-group" id="form-humidity">
+                <label class="form-label" for="humidity">
+                    <i class="fas fa-tint"></i>
+                    Humidity (%)
+                </label>
+                <div class="input-range-group">
+                    <input type="range" name="humidity" id="humidity" 
+                           class="form-range" min="30" max="95" value="60" step="0.5">
+                    <span class="range-value" id="humidity-value">60.0%</span>
+                </div>
+            </div>
+
+            <!-- Rainfall -->
+            <div class="form-group" id="form-rainfall">
+                <label class="form-label" for="rainfall">
+                    <i class="fas fa-cloud-rain"></i>
+                    Rainfall (mm/year)
+                </label>
+                <div class="input-range-group">
+                    <input type="range" name="rainfall" id="rainfall" 
+                           class="form-range" min="200" max="2500" value="800" step="10">
+                    <span class="range-value" id="rainfall-value">800 mm</span>
+                </div>
+            </div>
+
+            <!-- Soil Type -->
+            <div class="form-group" id="form-soil-type">
+                <label class="form-label" for="soil_type">
+                    <i class="fas fa-mountain"></i>
+                    Soil Type
+                </label>
+                <div class="select-wrapper">
+                    <select name="soil_type" id="soil_type" class="form-select" required>
+                        <option value="" disabled selected>Select soil type</option>
+                        {% for soil in soil_types %}
+                        <option value="{{ soil }}">{{ soil }}</option>
+                        {% endfor %}
+                    </select>
+                    <i class="fas fa-chevron-down select-icon"></i>
+                </div>
+            </div>
+
+            <!-- Fertilizer -->
+            <div class="form-group" id="form-fertilizer">
+                <label class="form-label" for="fertilizer">
+                    <i class="fas fa-flask"></i>
+                    Fertilizer (kg/ha)
+                </label>
+                <div class="input-range-group">
+                    <input type="range" name="fertilizer" id="fertilizer" 
+                           class="form-range" min="0" max="300" value="100" step="5">
+                    <span class="range-value" id="fertilizer-value">100 kg/ha</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="predict-btn">
+                <i class="fas fa-magic"></i>
+                <span>Predict Yield</span>
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+    </form>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" id="features">
+    <div class="section-header">
+        <h2 class="section-title">
+            <i class="fas fa-star"></i>
+            Why CropAI?
+        </h2>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card" id="feature-ml">
+            <div class="feature-icon">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h3>Machine Learning</h3>
+            <p>Trained on thousands of data points using Random Forest Regression with hyperparameter tuning.</p>
+        </div>
+        <div class="feature-card" id="feature-multi">
+            <div class="feature-icon">
+                <i class="fas fa-layer-group"></i>
+            </div>
+            <h3>Multi-Factor Analysis</h3>
+            <p>Considers temperature, humidity, rainfall, soil type, and fertilizer usage simultaneously.</p>
+        </div>
+        <div class="feature-card" id="feature-instant">
+            <div class="feature-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <h3>Instant Results</h3>
+            <p>Get crop yield predictions in under a second with actionable recommendations.</p>
+        </div>
+        <div class="feature-card" id="feature-insights">
+            <div class="feature-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Visual Insights</h3>
+            <p>Explore model performance with interactive dashboards and evaluation charts.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

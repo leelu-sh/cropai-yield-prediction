@@ -1,0 +1,57 @@
+{
+  "feature_columns": [
+    "Crop_Type_Encoded",
+    "Temperature_C",
+    "Humidity_Percent",
+    "Rainfall_mm",
+    "Soil_Type_Encoded",
+    "Fertilizer_Usage_kg_per_ha",
+    "Temp_x_Humidity",
+    "Rainfall_x_Fertilizer",
+    "Temp_x_Rainfall"
+  ],
+  "model_type": "RandomForestRegressor",
+  "best_params": {
+    "max_depth": 20,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "n_estimators": 300
+  },
+  "model_results": {
+    "Linear Regression": {
+      "R2": 0.3491,
+      "MAE": 1.0305,
+      "RMSE": 1.3546,
+      "CV_Mean_R2": 0.3403,
+      "CV_Std_R2": 0.0088
+    },
+    "Decision Tree": {
+      "R2": 0.775,
+      "MAE": 0.5204,
+      "RMSE": 0.7964,
+      "CV_Mean_R2": 0.7637,
+      "CV_Std_R2": 0.0227
+    },
+    "Random Forest": {
+      "R2": 0.8909,
+      "MAE": 0.369,
+      "RMSE": 0.5546,
+      "CV_Mean_R2": 0.8818,
+      "CV_Std_R2": 0.0064
+    },
+    "Gradient Boosting": {
+      "R2": 0.8327,
+      "MAE": 0.4722,
+      "RMSE": 0.6868,
+      "CV_Mean_R2": 0.833,
+      "CV_Std_R2": 0.0069
+    },
+    "Random Forest (Tuned)": {
+      "R2": 0.8924,
+      "MAE": 0.3683,
+      "RMSE": 0.5509,
+      "CV_Mean_R2": 0.8924,
+      "CV_Std_R2": 0.0
+    }
+  }
+}
